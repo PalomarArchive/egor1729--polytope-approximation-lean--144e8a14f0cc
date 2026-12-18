@@ -30,6 +30,16 @@ c\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr) \le \log N_\varepsilon(d
 
 <br>
 
+**Theorem 3** (`cube_obstruction`). Let 0 < *ε* < 1 and *d* ≥ 16 log(2/(1 − *ε*)). Every *P* ∈ 𝒫<sub>*d*</sub>(*N*) with *Δ*<sub>[−1,1]<sup>*d*</sup></sub>(*P*) ≤ *ε* satisfies
+
+```math
+N \ge \frac{1-\varepsilon}{2} \exp\Biggl(\frac{d}{64\bigl(1 + \frac{8}{1-\varepsilon}\log\frac{2}{1-\varepsilon}\bigr)^2}\Biggr),
+```
+
+where *Δ*<sub>*K*</sub>(*P*) = \|*K* △ *P*\| / \|*K*\|. Consequently, no absolute constant *A* > 0 satisfies inf<sub>*P* ∈ 𝒫<sub>*d*</sub>(*N*)</sub> *Δ*<sub>*K*</sub>(*P*) ≤ *A* inf<sub>*Q* ∈ 𝒫<sub>*d*</sub>(*N*)</sub> *Δ*<sub>*d*</sub>(*Q*) for all *d*, *N* and all convex bodies *K* ⊂ ℝ<sup>*d*</sup>.
+
+<br>
+
 **Theorem 4** (`ldelConst_asymptotics`, `ballVertexCoeff_asymptotics`). As *d* → ∞,
 
 ```math
@@ -38,7 +48,17 @@ c\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr) \le \log N_\varepsilon(d
 
 <br>
 
-[`PolytopeApproxChallenge.lean`](PolytopeApproxChallenge.lean) states these theorems with Lean core and Mathlib only, [`PolytopeApproxSolution.lean`](PolytopeApproxSolution.lean) proves them from [`PolytopeApprox/`](PolytopeApprox), and `lake comparator` checks that the two match, using only `propext`, `Classical.choice` and `Quot.sound`. [`formalization.yaml`](formalization.yaml) records how the formal statements extend the paper's, the sources, and the tools used. Theorems 3, 5, 24, 25 and 35, Corollaries 1–5 and the facet bound (6) are not formalized.
+**Corollary 1** (`gaussian_vertex_approximation`). There are absolute constants *C*, *d*<sub>0</sub> > 0 such that, for *d* ≥ *d*<sub>0</sub> and 0 < *ε* < 1, there is an origin-symmetric polytope *Q* ∈ 𝒫<sub>*d*</sub>(*N*) with log *N* ≤ *C* *d* log(1 + 1/(*ε*√*d*)) ≤ *C*√*d*/*ε* and, for every *R* > 0,
+
+```math
+\gamma_d(RQ \triangle RB_d) \le \varepsilon\, \gamma_d(RB_d) \le \varepsilon,
+```
+
+where *γ*<sub>*d*</sub> is the standard Gaussian measure. The same bound *μ*(*RQ* △ *RB*<sub>*d*</sub>) ≤ *ε* *μ*(*RB*<sub>*d*</sub>) holds for every measure *μ* with a radially symmetric, nonincreasing density.
+
+<br>
+
+[`PolytopeApproxChallenge.lean`](PolytopeApproxChallenge.lean) states these theorems with Lean core and Mathlib only, [`PolytopeApproxSolution.lean`](PolytopeApproxSolution.lean) proves them from [`PolytopeApprox/`](PolytopeApprox), and `lake comparator` checks that the two match, using only `propext`, `Classical.choice` and `Quot.sound`. [`formalization.yaml`](formalization.yaml) records how the formal statements extend the paper's, the sources, and the tools used.
 
 ## Build and verify
 

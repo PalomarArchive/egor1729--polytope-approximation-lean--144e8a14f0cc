@@ -4,8 +4,10 @@
   "theorem_names": [
     "PolytopeApproxChallenge.vertexBudget_bounds",
     "PolytopeApproxChallenge.bestVertexErr_bounds",
+    "PolytopeApproxChallenge.cube_obstruction",
     "PolytopeApproxChallenge.ldelConst_asymptotics",
-    "PolytopeApproxChallenge.ballVertexCoeff_asymptotics"
+    "PolytopeApproxChallenge.ballVertexCoeff_asymptotics",
+    "PolytopeApproxChallenge.gaussian_vertex_approximation"
   ],
   "definition_names": [],
   "permitted_axioms": [

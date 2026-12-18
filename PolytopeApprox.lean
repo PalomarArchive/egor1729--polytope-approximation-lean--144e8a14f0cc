@@ -13,6 +13,7 @@ public import PolytopeApprox.CapCounting
 public import PolytopeApprox.CombinedCLT
 public import PolytopeApprox.ConeCap
 public import PolytopeApprox.Covering
+public import PolytopeApprox.CubeObstruction
 public import PolytopeApprox.DilatedExpectation
 public import PolytopeApprox.ExpSimplex
 public import PolytopeApprox.Expectation
@@ -20,6 +21,7 @@ public import PolytopeApprox.FiniteBudget
 public import PolytopeApprox.FiniteN
 public import PolytopeApprox.GammaCLT
 public import PolytopeApprox.GammaMedian
+public import PolytopeApprox.GaussianApprox
 public import PolytopeApprox.Greenwood
 public import PolytopeApprox.HalfCovering
 public import PolytopeApprox.HeightConcentration

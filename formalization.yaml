@@ -17,8 +17,15 @@ project:
     limit E_d = lim N^(2/(d−1)) · (best error) exists and
     √(2/π) − o(1) ≤ √d E_d ≤ 2√(2/π) + o(1) as d → ∞. The Laguerre–Delone
     triangulation number ldel_m also exists, and
-    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). These are
-    Theorems 1, 2 and 4 of Gorodzha, Hoehner, and Kur, arXiv:2610.34651v2.
+    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). In contrast,
+    approximating the cube [−1, 1]^d to relative error ε by any polytope needs at
+    least ((1 − ε)/2) exp(d/(64 (1 + 8/(1 − ε) log(2/(1 − ε)))²)) vertices once
+    d ≥ 16 log(2/(1 − ε)), so no absolute constant A bounds the best error for
+    every convex body by A times the best error for the ball. The origin-symmetric
+    polytope Q of the upper bound also satisfies μ(RQ △ RB_d) ≤ ε μ(RB_d) for all
+    R > 0, for the standard Gaussian measure and every measure with a radially
+    symmetric, nonincreasing density. These are Theorems 1–4 and Corollary 1 of
+    Gorodzha, Hoehner, and Kur, arXiv:2610.34651v2.
   authors:
     - Yegor Gorodzha
   responsible_maintainers:
@@ -43,7 +50,7 @@ sources:
       - Gil Kur
     id: https://arxiv.org/abs/2610.34651v2
     type: paper
-    location: "Theorems 1, 2 and 4"
+    location: "Theorems 1–4 and Corollary 1"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -103,7 +110,7 @@ related_formalizations:
     relationship: adapts
 
 status:
-  scope: Theorems 1, 2 and 4, checked with lake comparator.
+  scope: Theorems 1–4 and Corollary 1, checked with lake comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -121,12 +128,22 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.cube_obstruction
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: PolytopeApproxChallenge.ldelConst_asymptotics
       file: PolytopeApproxSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
     - declaration: PolytopeApproxChallenge.ballVertexCoeff_asymptotics
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.gaussian_vertex_approximation
       file: PolytopeApproxSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -157,6 +174,14 @@ fidelity:
     N_ε(d) is an sInf over ℕ, and part 2
     of vertexBudget_bounds shows that the set is nonempty. The ldel error takes values in
     [0, ∞], with ∞ for an infeasible budget, and ldel_m is the real part of its limit.
+    cube_obstruction states Theorem 3 and its consequence (8), with convex bodies
+    taken as convex compact sets with nonempty interior.
+    gaussian_vertex_approximation states Corollary 1 for R • Q and R • B_d. Its
+    radial part allows any measure with
+    density ψ(‖x‖), where ψ : ℝ → ℝ is measurable, nonnegative and nonincreasing
+    on [0, ∞), not only probability measures; the density is real-valued, which
+    covers every radially nonincreasing probability density up to its value at
+    the origin.
 
 review:
   status: self-assessed
@@ -225,4 +250,28 @@ alignment:
     - source: "Theorem 23"
       lean: PolytopeApprox.ldelConst_ge_beta_mul_delConst
       module: PolytopeApprox.Local
+      status: proved
+    - source: "Theorem 3"
+      lean: PolytopeApprox.cube_obstruction
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Theorem 3, eq. (8)"
+      lean: PolytopeApprox.not_exists_macbeath_const
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Lemma 29"
+      lean: PolytopeApprox.Cube.card_excursion_le
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Lemma 30 (applied without the projection)"
+      lean: PolytopeApprox.Cube.unifBox_convexHull_le
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Corollary 1"
+      lean: PolytopeApprox.gaussian_vertex_approximation
+      module: PolytopeApprox.GaussianApprox
+      status: proved
+    - source: "Lemma 28, rescaled"
+      lean: PolytopeApprox.radialMeasure_smul_symmDiff_le
+      module: PolytopeApprox.GaussianApprox
       status: proved
