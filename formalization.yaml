@@ -69,35 +69,24 @@ sources:
     type: paper
     location: "Forum Math. 5 (1993), 281–297"
     relationship: background
-  - title: "Approximation of the ball by random polytopes"
+  - title: "An extremal property of the hypersphere"
     authors:
-      - Jörn S. Müller
+      - A. M. Macbeath
     type: paper
-    location: "J. Approx. Theory 63 (1990), 198–209"
+    location: "Proc. Cambridge Philos. Soc. 47 (1951), no. 1, 245–247"
     relationship: background
-  - title: "The Random Division of an Interval"
+  - title: "Gaussian Approximation of Convex Sets by Intersections of Halfspaces"
     authors:
-      - P. A. P. Moran
-    id: https://doi.org/10.2307/2983572
+      - Anindya De
+      - Shivam Nadimpalli
+      - Rocco A. Servedio
+    id: https://arxiv.org/abs/2311.08575
     type: paper
-    location: "Suppl. J. Roy. Statist. Soc. 9 (1947), no. 1, 92–98"
+    location: "FOCS 2024, 1911–1930"
     relationship: background
-  - title: "Distributional and L^q Norm Inequalities for Polynomials over Convex Bodies in R^n"
-    authors:
-      - Anthony Carbery
-      - James Wright
-    id: https://doi.org/10.4310/MRL.2001.v8.n3.a1
-    type: paper
-    location: "Math. Res. Lett. 8 (2001), no. 3, 233–248"
-    relationship: background
-  - title: "Bounds for the difference between median and mean of gamma and Poisson distributions"
-    authors:
-      - Jeesen Chen
-      - Herman Rubin
-    id: https://doi.org/10.1016/0167-7152(86)90044-1
-    type: paper
-    location: "Statist. Probab. Lett. 4 (1986), no. 6, 281–283"
-    relationship: background
+    note: >-
+      Asks whether a subexponential number of vertices suffices to approximate
+      Euclidean balls in Gaussian measure; Corollary 1 answers this.
 
 related_formalizations:
   - id: https://github.com/egor1729/lean-convex-geometry/commit/41f4061ab17ad483a4e0e6020b82dda72469afe0
