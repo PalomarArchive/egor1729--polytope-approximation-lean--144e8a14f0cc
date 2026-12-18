@@ -20,7 +20,7 @@ project:
     (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). The cube
     behaves very differently: approximating [−1, 1]^d to a fixed relative error
     needs exponentially many vertices in d, wherever they are placed, so the ball
-    is not the hardest convex body to approximate, even up to a constant factor.
+    is not the hardest convex body to approximate.
     Finally, the origin-symmetric polytope of the upper bound approximates every
     dilate of the ball to the same relative error in Gaussian measure, and more
     generally in any measure with a radially symmetric, nonincreasing density.
@@ -72,6 +72,7 @@ sources:
   - title: "An extremal property of the hypersphere"
     authors:
       - A. M. Macbeath
+    id: https://doi.org/10.1017/S0305004100026542
     type: paper
     location: "Proc. Cambridge Philos. Soc. 47 (1951), no. 1, 245–247"
     relationship: background
