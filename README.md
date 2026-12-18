@@ -36,6 +36,8 @@ c\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr) \le \log N_\varepsilon(d
 N \ge \frac{1-\varepsilon}{2} \exp\Biggl(\frac{d}{64\bigl(1 + \frac{8}{1-\varepsilon}\log\frac{2}{1-\varepsilon}\bigr)^2}\Biggr),
 ```
 
+<br>
+
 where *Δ*<sub>*K*</sub>(*P*) = \|*K* △ *P*\| / \|*K*\|. Consequently, no absolute constant *A* > 0 satisfies inf<sub>*P* ∈ 𝒫<sub>*d*</sub>(*N*)</sub> *Δ*<sub>*K*</sub>(*P*) ≤ *A* inf<sub>*Q* ∈ 𝒫<sub>*d*</sub>(*N*)</sub> *Δ*<sub>*d*</sub>(*Q*) for all *d*, *N* and all convex bodies *K* ⊂ ℝ<sup>*d*</sup>.
 
 <br>
@@ -53,6 +55,8 @@ where *Δ*<sub>*K*</sub>(*P*) = \|*K* △ *P*\| / \|*K*\|. Consequently, no abso
 ```math
 \gamma_d(RQ \triangle RB_d) \le \varepsilon\, \gamma_d(RB_d) \le \varepsilon,
 ```
+
+<br>
 
 where *γ*<sub>*d*</sub> is the standard Gaussian measure. The same bound *μ*(*RQ* △ *RB*<sub>*d*</sub>) ≤ *ε* *μ*(*RB*<sub>*d*</sub>) holds for every measure *μ* with a radially symmetric, nonincreasing density.
 

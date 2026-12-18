@@ -17,15 +17,15 @@ project:
     limit E_d = lim N^(2/(d−1)) · (best error) exists and
     √(2/π) − o(1) ≤ √d E_d ≤ 2√(2/π) + o(1) as d → ∞. The Laguerre–Delone
     triangulation number ldel_m also exists, and
-    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). In contrast,
-    approximating the cube [−1, 1]^d to relative error ε by any polytope needs at
-    least ((1 − ε)/2) exp(d/(64 (1 + 8/(1 − ε) log(2/(1 − ε)))²)) vertices once
-    d ≥ 16 log(2/(1 − ε)), so no absolute constant A bounds the best error for
-    every convex body by A times the best error for the ball. The origin-symmetric
-    polytope Q of the upper bound also satisfies μ(RQ △ RB_d) ≤ ε μ(RB_d) for all
-    R > 0, for the standard Gaussian measure and every measure with a radially
-    symmetric, nonincreasing density. These are Theorems 1–4 and Corollary 1 of
-    Gorodzha, Hoehner, and Kur, arXiv:2610.34651v2.
+    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). The cube
+    behaves very differently: approximating [−1, 1]^d to a fixed relative error
+    needs exponentially many vertices in d, wherever they are placed, so the ball
+    is not the hardest convex body to approximate, even up to a constant factor.
+    Finally, the origin-symmetric polytope of the upper bound approximates every
+    dilate of the ball to the same relative error in Gaussian measure, and more
+    generally in any measure with a radially symmetric, nonincreasing density.
+    These are Theorems 1–4 and Corollary 1 of Gorodzha, Hoehner, and Kur,
+    arXiv:2610.34651v2.
   authors:
     - Yegor Gorodzha
   responsible_maintainers:
