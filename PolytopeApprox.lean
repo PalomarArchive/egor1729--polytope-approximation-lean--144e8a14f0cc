@@ -1,0 +1,37 @@
+module  -- shake: keep-all --deprecated_module: ignore
+
+public import PolytopeApprox.Angular
+public import PolytopeApprox.AngularCLT
+public import PolytopeApprox.AngularGaussian
+public import PolytopeApprox.AngularMoments
+public import PolytopeApprox.AngularPolar
+public import PolytopeApprox.AngularTail
+public import PolytopeApprox.Basic
+public import PolytopeApprox.BetaAsymptotic
+public import PolytopeApprox.BudgetConstruction
+public import PolytopeApprox.CapCounting
+public import PolytopeApprox.CombinedCLT
+public import PolytopeApprox.ConeCap
+public import PolytopeApprox.Covering
+public import PolytopeApprox.DilatedExpectation
+public import PolytopeApprox.ExpSimplex
+public import PolytopeApprox.Expectation
+public import PolytopeApprox.FiniteBudget
+public import PolytopeApprox.FiniteN
+public import PolytopeApprox.GammaCLT
+public import PolytopeApprox.GammaMedian
+public import PolytopeApprox.Greenwood
+public import PolytopeApprox.HalfCovering
+public import PolytopeApprox.HeightConcentration
+public import PolytopeApprox.LargeErrorLower
+public import PolytopeApprox.Local
+public import PolytopeApprox.Main
+public import PolytopeApprox.MoranCLT
+public import PolytopeApprox.MullerAnalysis
+public import PolytopeApprox.MullerGeometry
+public import PolytopeApprox.MullerProbability
+public import PolytopeApprox.RadialPartition
+public import PolytopeApprox.RandomPolytope
+public import PolytopeApprox.Stirling
+public import PolytopeApprox.SymRandomPolytope
+public import PolytopeApprox.WeakConvergence

@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+
+project:
+  name: "Approximating the Euclidean Ball by Polytopes: Surprising Rates in High Dimensions"
+  description: >-
+    Approximation of the Euclidean unit ball B_d by polytopes with at most N
+    vertices, with error measured by the relative volume of the symmetric
+    difference. For large d and small ε, the least number of vertices N_ε(d)
+    that achieves error ε satisfies c d log(1 + 1/(ε√d)) ≤ log N_ε(d) ≤
+    C d log(1 + 1/(ε√d)). The upper bound holds for every ε in (0, 1) with an
+    origin-symmetric polytope, the leading term of log N_ε(d) is
+    ((d − 1)/2) log(1/(ε√d)) up to O(d), and a separate lower bound covers
+    errors close to 1. For d ≥ 3 the best error with N vertices is at least
+    c d^(−1/2) N^(−2/(d−1)), which is sharp for large d once N ≥ e^(Cd). The
+    limit E_d = lim N^(2/(d−1)) · (best error) exists and
+    √(2/π) − o(1) ≤ √d E_d ≤ 2√(2/π) + o(1) as d → ∞. The Laguerre–Delone
+    triangulation number ldel_m also exists, and
+    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). These are
+    Theorems 1, 2 and 4 of Gorodzha, Hoehner, and Kur, arXiv:2610.34651v2.
+  authors:
+    - Yegor Gorodzha
+  responsible_maintainers:
+    - Yegor Gorodzha
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.MG
+    - math.PR
+  msc2020:
+    - "52A27"
+    - "52A22"
+    - "52A23"
+    - "60D05"
+
+sources:
+  - title: "Approximating the Euclidean Ball by Polytopes: Surprising Rates in High Dimensions"
+    authors:
+      - Yegor Gorodzha
+      - Steven Hoehner
+      - Gil Kur
+    id: https://arxiv.org/abs/2610.34651v2
+    type: paper
+    location: "Theorems 1, 2 and 4"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The preprint includes an AI methodology statement.
+  - title: "Asymptotic approximation of smooth convex bodies by general polytopes"
+    authors:
+      - Monika Ludwig
+    id: https://doi.org/10.1112/S0025579300007609
+    type: paper
+    location: "Mathematika 46 (1999), 103–125"
+    relationship: background
+  - title: "Asymptotic estimates for best and stepwise approximation of convex bodies I"
+    authors:
+      - Peter M. Gruber
+    id: https://doi.org/10.1515/form.1993.5.281
+    type: paper
+    location: "Forum Math. 5 (1993), 281–297"
+    relationship: background
+  - title: "Approximation of the ball by random polytopes"
+    authors:
+      - Jörn S. Müller
+    type: paper
+    location: "J. Approx. Theory 63 (1990), 198–209"
+    relationship: background
+  - title: "The Random Division of an Interval"
+    authors:
+      - P. A. P. Moran
+    id: https://doi.org/10.2307/2983572
+    type: paper
+    location: "Suppl. J. Roy. Statist. Soc. 9 (1947), no. 1, 92–98"
+    relationship: background
+  - title: "Distributional and L^q Norm Inequalities for Polynomials over Convex Bodies in R^n"
+    authors:
+      - Anthony Carbery
+      - James Wright
+    id: https://doi.org/10.4310/MRL.2001.v8.n3.a1
+    type: paper
+    location: "Math. Res. Lett. 8 (2001), no. 3, 233–248"
+    relationship: background
+  - title: "Bounds for the difference between median and mean of gamma and Poisson distributions"
+    authors:
+      - Jeesen Chen
+      - Herman Rubin
+    id: https://doi.org/10.1016/0167-7152(86)90044-1
+    type: paper
+    location: "Statist. Probab. Lett. 4 (1986), no. 6, 281–283"
+    relationship: background
+
+related_formalizations:
+  - id: https://github.com/egor1729/lean-convex-geometry/commit/41f4061ab17ad483a4e0e6020b82dda72469afe0
+    relationship: builds-on
+  - id: https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+    relationship: builds-on
+  - id: https://github.com/google-deepmind/formal-papers
+    relationship: adapts
+  - id: https://github.com/TauCetiProject/TauCeti
+    relationship: adapts
+
+status:
+  scope: Theorems 1, 2 and 4, checked with lake comparator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PolytopeApproxChallenge.vertexBudget_bounds
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.bestVertexErr_bounds
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.ldelConst_asymptotics
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.ballVertexCoeff_asymptotics
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5]
+      framework: Claude Code
+    - method: agent
+      models: [Gemini 4 Neon]
+      framework: Antigravity
+  notes: >-
+    The maintainer directed both agents in all formalization steps, checked the
+    statements against the preprint, and audited the final definitions and
+    verification outputs.
+
+fidelity:
+  divergences: |-
+    vertexBudget_bounds states Theorem 1 in four parts: the two-sided bound; the
+    upper bound for every 0 < ε < 1; the large-error bound; the
+    leading term |log N_ε(d) − (d−1)/2 · log(1/(ε√d))| ≤ C″d for d ≥ d₀ and ε√d ≤ c₀.
+    bestVertexErr_bounds adds the matching upper bound C′/√d · N^(−2/(d−1)) for d ≥ d₀
+    and N ≥ e^(Cd).
+    ldelConst_asymptotics and ballVertexCoeff_asymptotics also state that the limits ldel_m
+    (m ≥ 1) and E_d (d ≥ 2) exist.
+    N_ε(d) is an sInf over ℕ, and part 2
+    of vertexBudget_bounds shows that the set is nonempty. The ldel error takes values in
+    [0, ∞], with ∞ for an infeasible budget, and ldel_m is the real part of its limit.
+
+review:
+  status: self-assessed
+  notes: >-
+    The author checked the formal statements against arXiv:2610.34651v2. No
+    independent human review has been performed. CI validates the metadata,
+    builds and lints the proofs, checks the imports with lake shake, runs an
+    axiom audit, and runs lake comparator --paranoid with Lean's kernel and
+    independent kernel checkers.
+
+alignment:
+  namespace: PolytopeApprox
+  statements:
+    - source: "Theorem 1 and the leading term at the end of Section 5.3.3"
+      lean: PolytopeApprox.vertexBudget_bounds
+      module: PolytopeApprox.FiniteBudget
+      status: proved
+    - source: "Theorem 1, eq. (4)"
+      lean: PolytopeApprox.finite_budget_large_error_of_mem
+      module: PolytopeApprox.LargeErrorLower
+      status: proved
+    - source: "Theorem 2 and the paragraph after it"
+      lean: PolytopeApprox.bestVertexErr_bounds
+      module: PolytopeApprox.FiniteN
+      status: proved
+    - source: "Theorem 4, eq. (10)"
+      lean: PolytopeApprox.ldelConst_asymptotics
+      module: PolytopeApprox.Main
+      status: proved
+    - source: "Theorem 4, eq. (11)"
+      lean: PolytopeApprox.ballVertexCoeff_asymptotics
+      module: PolytopeApprox.Main
+      status: proved
+    - source: "Lemma 6"
+      lean: PolytopeApprox.mullerVolume
+      module: PolytopeApprox.MullerProbability
+      status: proved
+    - source: "Lemma 11"
+      lean: PolytopeApprox.angular_clt
+      module: PolytopeApprox.AngularCLT
+      status: proved
+    - source: "Eq. (36) (Moran 1947)"
+      lean: PolytopeApprox.greenwood_clt
+      module: PolytopeApprox.MoranCLT
+      status: proved
+    - source: "Proposition 17, eq. (50)"
+      lean: PolytopeApprox.budgetConstruction_symmetric
+      module: PolytopeApprox.BudgetConstruction
+      status: proved
+    - source: "Lemma 18"
+      lean: PolytopeApprox.angularLaw_lower_tail
+      module: PolytopeApprox.AngularTail
+      status: proved
+    - source: "Lemma 19"
+      lean: PolytopeApprox.heightLaw_log_lower_tail
+      module: PolytopeApprox.HeightConcentration
+      status: proved
+    - source: "Proposition 21, eq. (61)"
+      lean: PolytopeApprox.tendsto_expectedDilatedError
+      module: PolytopeApprox.DilatedExpectation
+      status: proved
+    - source: "Proposition 21, eq. (62)"
+      lean: PolytopeApprox.expectation_limit
+      module: PolytopeApprox.Expectation
+      status: proved
+    - source: "Theorem 23"
+      lean: PolytopeApprox.ldelConst_ge_beta_mul_delConst
+      module: PolytopeApprox.Local
+      status: proved

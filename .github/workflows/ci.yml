@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "PolytopeApprox/**"
+      - "PolytopeApprox.lean"
+      - "PolytopeApproxTest.lean"
+      - "PolytopeApproxChallenge.lean"
+      - "PolytopeApproxSolution.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "formalization.yaml"
+      - "comparator.json"
+      - "CITATION.cff"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "PolytopeApprox/**"
+      - "PolytopeApprox.lean"
+      - "PolytopeApproxTest.lean"
+      - "PolytopeApproxChallenge.lean"
+      - "PolytopeApproxSolution.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "formalization.yaml"
+      - "comparator.json"
+      - "CITATION.cff"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  metadata:
+    name: Metadata
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate formalization.yaml and CITATION.cff
+        run: |
+          pipx run check-jsonschema==0.40.0 --schemafile \
+            https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json \
+            formalization.yaml
+          pipx run check-jsonschema==0.40.0 --builtin-schema vendor.citation-file-format CITATION.cff
+
+  lean:
+    name: Build, test, lint, comparator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      # Mathlib, the toolchain and the comparator's exports do not fit in the runner's free disk.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL \
+            /usr/share/dotnet
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build-args: "PolytopeApprox PolytopeApproxSolution --wfail"
+          test: true
+          lint: true
+          mk_all-check: true
+          mk_all-args: "--lib PolytopeApprox"
+          axiom-audit: true
+          axiom-audit-root: "PolytopeApprox"
+          # Mathlib comes from `lake exe cache get`; caching `.lake` would archive it again.
+          use-github-cache: false
+
+      - name: Check imports
+        run: lake shake --add-public PolytopeApprox PolytopeApproxSolution
+
+      # `lake comparator` sandboxes the build with bubblewrap, which needs unprivileged user
+      # namespaces (restricted by AppArmor on Ubuntu 24.04). `apt-get update` may fail on
+      # unrelated third-party sources of the runner image.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Compare Solution with Challenge (Lean kernel and four independent kernels)
+        run: lake comparator --paranoid

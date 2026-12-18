@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PolytopeApproxChallenge",
+  "solution_module": "PolytopeApproxSolution",
+  "theorem_names": [
+    "PolytopeApproxChallenge.vertexBudget_bounds",
+    "PolytopeApproxChallenge.bestVertexErr_bounds",
+    "PolytopeApproxChallenge.ldelConst_asymptotics",
+    "PolytopeApproxChallenge.ballVertexCoeff_asymptotics"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

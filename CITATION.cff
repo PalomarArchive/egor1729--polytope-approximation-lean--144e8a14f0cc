@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+title: polytope-approximation-lean
+message: Cite this software when referring to the Lean formalization.
+type: software
+authors:
+  - family-names: Gorodzha
+    given-names: Yegor
+repository-code: https://github.com/egor1729/polytope-approximation-lean
+license: Apache-2.0
+keywords:
+  - lean4
+  - mathlib
+  - convex-geometry
+  - polytope-approximation
+  - random-polytopes
+references:
+  - type: unpublished
+    title: "Approximating the Euclidean Ball by Polytopes: Surprising Rates in High Dimensions"
+    authors:
+      - family-names: Gorodzha
+        given-names: Yegor
+      - family-names: Hoehner
+        given-names: Steven
+      - family-names: Kur
+        given-names: Gil
+    year: 2026
+    doi: "10.48550/arXiv.2610.34651"
+    url: https://arxiv.org/abs/2610.34651

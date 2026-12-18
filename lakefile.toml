@@ -1,0 +1,36 @@
+name = "polytope-approximation-lean"
+version = "0.1.0"
+description = "Lean 4 formalization of 'Approximating the Euclidean Ball by Polytopes: Surprising Rates in High Dimensions' (Gorodzha, Hoehner, Kur)."
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+keywords = ["math", "convex-geometry", "polytope-approximation", "random-polytopes", "lean4"]
+defaultTargets = ["PolytopeApprox"]
+testDriver = "PolytopeApproxTest"
+lintDriver = "batteries/runLinter"
+lintDriverArgs = ["PolytopeApprox", "PolytopeApproxSolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "lean-convex-geometry"
+git = "https://github.com/egor1729/lean-convex-geometry.git"
+rev = "41f4061ab17ad483a4e0e6020b82dda72469afe0"
+
+[[lean_lib]]
+name = "PolytopeApprox"
+
+[[lean_lib]]
+name = "PolytopeApproxTest"
+
+[[lean_lib]]
+name = "PolytopeApproxChallenge"
+roots = ["PolytopeApproxChallenge"]
+
+[[lean_lib]]
+name = "PolytopeApproxSolution"
+roots = ["PolytopeApproxSolution"]
