@@ -4,7 +4,7 @@ A Lean 4 formalization of the main theorems of Gorodzha, Hoehner, and Kur, *Appr
 
 ## Statements
 
-$`B_d`$ is the closed unit ball of $`\mathbb{R}^d`$ and $`\mathcal{P}_d(N)`$ the set of convex hulls of at most $`N`$ points of $`\mathbb{R}^d`$. Let
+*B*<sub>*d*</sub> is the closed unit ball of ℝ<sup>*d*</sup> and 𝒫<sub>*d*</sub>(*N*) the set of convex hulls of at most *N* points of ℝ<sup>*d*</sup>. Let
 
 ```math
 \Delta_d(P) = \frac{|B_d \triangle P|}{|B_d|}, \qquad
@@ -14,7 +14,7 @@ N_\varepsilon(d) = \min\{N : \exists P \in \mathcal{P}_d(N),\ \Delta_d(P) \le \v
 
 <br>
 
-**Theorem 1** (`vertexBudget_bounds`). There are absolute constants $`c, C > 0`$, $`\varepsilon_0 \in (0, 1)`$ and $`d_0`$ such that, for $`d \ge d_0`$ and $`0 < \varepsilon \le \varepsilon_0`$,
+**Theorem 1** (`vertexBudget_bounds`). There are absolute constants *c*, *C* > 0, *ε*<sub>0</sub> ∈ (0, 1) and *d*<sub>0</sub> such that, for *d* ≥ *d*<sub>0</sub> and 0 < *ε* ≤ *ε*<sub>0</sub>,
 
 ```math
 c\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr) \le \log N_\varepsilon(d) \le C\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr).
@@ -22,7 +22,7 @@ c\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr) \le \log N_\varepsilon(d
 
 <br>
 
-**Theorem 2** (`bestVertexErr_bounds`). There is an absolute constant $`c > 0`$ such that, for $`d \ge 3`$ and $`N \ge 1`$,
+**Theorem 2** (`bestVertexErr_bounds`). There is an absolute constant *c* > 0 such that, for *d* ≥ 3 and *N* ≥ 1,
 
 ```math
 \inf_{P \in \mathcal{P}_d(N)} \Delta_d(P) \ge \frac{c}{\sqrt{d}}\, N^{-\frac{2}{d-1}}.
@@ -30,7 +30,7 @@ c\, d \log\Bigl(1 + \frac{1}{\varepsilon\sqrt{d}}\Bigr) \le \log N_\varepsilon(d
 
 <br>
 
-**Theorem 4** (`ldelConst_asymptotics`, `ballVertexCoeff_asymptotics`). As $`d \to \infty`$,
+**Theorem 4** (`ldelConst_asymptotics`, `ballVertexCoeff_asymptotics`). As *d* → ∞,
 
 ```math
 \sqrt{\frac{2}{\pi}} - o(1) \le \sqrt{d}\, \mathcal{E}_d \le 2\sqrt{\frac{2}{\pi}} + o(1).
