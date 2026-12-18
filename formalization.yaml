@@ -96,12 +96,33 @@ sources:
 related_formalizations:
   - id: https://github.com/egor1729/lean-convex-geometry/commit/41f4061ab17ad483a4e0e6020b82dda72469afe0
     relationship: builds-on
+    note: >-
+      The proofs use this convex-geometry library for spherical caps and
+      measures, simplex volumes and moments, the affine and spherical
+      Blaschke–Petkantschin formulas, Wendel's theorem, the Carbery–Wright
+      inequality, quantization lower bounds, Ludwig's local approximation and
+      the radial measure comparison (Lemma 28).
   - id: https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842
     relationship: builds-on
+    note: >-
+      The Challenge uses only Lean core and Mathlib; the proofs build on
+      Mathlib throughout.
   - id: https://github.com/google-deepmind/formal-papers
     relationship: adapts
+    note: >-
+      PolytopeApprox/GammaMedian.lean adapts PaperLib's proof of the Chen–Rubin
+      median bound for the Gamma distribution
+      (Probability/Distributions/GammaMedian), used in Appendix A.1. It is
+      trimmed to what is needed, applied directly at the mean instead of
+      through the Gamma quantile function, and stated for Mathlib's
+      gammaMeasure.
   - id: https://github.com/TauCetiProject/TauCeti
     relationship: adapts
+    note: >-
+      PolytopeApprox/GammaMedian.lean adapts Tau Ceti's regularized lower
+      incomplete gamma function
+      (TauCeti/Analysis/SpecialFunctions/IncompleteGamma/Basic.lean) and
+      relates it to Mathlib's gammaMeasure.
 
 status:
   scope: Theorems 1–4 and Corollary 1, checked with lake comparator.
