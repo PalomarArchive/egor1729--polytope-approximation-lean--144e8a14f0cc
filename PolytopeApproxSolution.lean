@@ -5,8 +5,9 @@ Authors: Yegor Gorodzha
 -/
 module
 
-public import PolytopeApprox.FiniteBudget
+public import PolytopeApprox.CubeObstruction
 public import PolytopeApprox.FiniteN
+public import PolytopeApprox.GaussianApprox
 public import PolytopeApprox.Main
 
 /-!
@@ -17,7 +18,8 @@ Supplies proved declarations from `PolytopeApprox` matching the Mathlib-only sta
 -/
 
 open MeasureTheory Set Filter Topology
-open scoped ENNReal RealInnerProductSpace
+open scoped ENNReal RealInnerProductSpace Pointwise
+open ProbabilityTheory
 
 namespace PolytopeApproxChallenge
 
@@ -75,6 +77,22 @@ $\mathrm{ldel}_m = \lim_{N \to \infty} N^{2/m} e_N^{\mathrm{ldel}}([0,1]^m)$. -/
 @[expose]
 noncomputable def ldelConst (m : ℕ) : ℝ :=
   (limUnder atTop fun N : ℕ => (N : ℝ≥0∞) ^ ((2 : ℝ) / (m : ℝ)) * ldelErr m N).toReal
+
+/-- The cube $H_d = [-1, 1]^d \subset \mathbb{R}^d$. -/
+@[expose]
+def cube (d : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=
+  {x | ∀ i, x i ∈ Icc (-1 : ℝ) 1}
+
+/-- The relative symmetric-difference volume error
+$\Delta_K(P) = \mathrm{vol}_d(K \triangle P) / \mathrm{vol}_d(K)$ of `P` with respect to `K`. -/
+@[expose]
+noncomputable def relErr {d : ℕ} (K P : Set (EuclideanSpace ℝ (Fin d))) : ℝ :=
+  volume.real (symmDiff K P) / volume.real K
+
+/-- The best relative approximation error $\inf_{P \in \mathcal{P}_d(N)} \Delta_K(P)$ of `K`. -/
+@[expose]
+noncomputable def bestRelErr {d : ℕ} (K : Set (EuclideanSpace ℝ (Fin d))) (N : ℕ) : ℝ :=
+  sInf (relErr K '' vertexPolytopes d N)
 
 /-- Asymptotic sandwich $a - o(1) \le x_n \le b + o(1)$ as $n \to \infty$. -/
 @[expose]
@@ -160,6 +178,50 @@ theorem ballVertexCoeff_asymptotics :
       (Real.sqrt (2 / Real.pi)) (2 * Real.sqrt (2 / Real.pi)) :=
   ⟨fun _ hd => PolytopeApprox.tendsto_ballVertexCoeff hd,
     PolytopeApprox.ballVertexCoeff_asymptotics⟩
+
+/-- **Theorem 3.** For $0 < \varepsilon < 1$ and $d \ge 16 \log\frac{2}{1-\varepsilon}$,
+every $P \in \mathcal{P}_d(N)$ with $\Delta_{[-1,1]^d}(P) \le \varepsilon$ satisfies
+$N \ge \frac{1-\varepsilon}{2} \exp\bigl(d / (64 (1 + \frac{8}{1-\varepsilon}
+\log\frac{2}{1-\varepsilon})^2)\bigr)$. Consequently (8), there is no absolute constant $A > 0$
+with $\inf_{P \in \mathcal{P}_d(N)} \Delta_K(P) \le A \inf_{Q \in \mathcal{P}_d(N)} \Delta_d(Q)$
+for all $d$, $N$ and all convex bodies $K \subset \mathbb{R}^d$. -/
+theorem cube_obstruction :
+    (∀ ε : ℝ, 0 < ε → ε < 1 → ∀ d N : ℕ, 16 * Real.log (2 / (1 - ε)) ≤ (d : ℝ) →
+      ∀ P ∈ vertexPolytopes d N, relErr (cube d) P ≤ ε →
+        (1 - ε) / 2 *
+            Real.exp ((d : ℝ) / (64 * (1 + 8 / (1 - ε) * Real.log (2 / (1 - ε))) ^ 2)) ≤
+          (N : ℝ)) ∧
+    ¬ ∃ A : ℝ, 0 < A ∧ ∀ (d N : ℕ) (K : Set (EuclideanSpace ℝ (Fin d))),
+      Convex ℝ K → IsCompact K → (interior K).Nonempty →
+        bestRelErr K N ≤ A * bestVertexErr d N :=
+  ⟨fun _ hε0 hε1 _ _ hd _ hP h => PolytopeApprox.cube_obstruction hε0 hε1 hd hP h,
+    PolytopeApprox.not_exists_macbeath_const⟩
+
+/-- **Corollary 1** (Gaussian and radial measures). There are absolute constants $C, d_0 > 0$
+such that for every $d \ge d_0$ and $0 < \varepsilon < 1$ there is an origin-symmetric
+$Q \in \mathcal{P}_d(N)$ with $\log N \le C d \log(1 + \frac{1}{\varepsilon\sqrt{d}}) \le
+\frac{C\sqrt{d}}{\varepsilon}$ and, for every $R > 0$,
+$\gamma_d(RQ \triangle RB_d) \le \varepsilon\,\gamma_d(RB_d) \le \varepsilon$; moreover
+$\mu(RQ \triangle RB_d) \le \varepsilon\,\mu(RB_d)$ for every $R > 0$ and every measure $\mu$
+with a radially symmetric, nonincreasing density $\psi(|x|)$. -/
+theorem gaussian_vertex_approximation :
+    ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, 3 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d → ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ N : ℕ, ∃ Q ∈ vertexPolytopes d N,
+        (∀ x : EuclideanSpace ℝ (Fin d), -x ∈ Q ↔ x ∈ Q) ∧
+        Real.log N ≤ C * (d : ℝ) * Real.log (1 + 1 / (ε * Real.sqrt (d : ℝ))) ∧
+        C * (d : ℝ) * Real.log (1 + 1 / (ε * Real.sqrt (d : ℝ))) ≤
+          C * Real.sqrt (d : ℝ) / ε ∧
+        (∀ R : ℝ, 0 < R →
+          (stdGaussian (EuclideanSpace ℝ (Fin d))).real (symmDiff (R • Q) (R • unitBall d)) ≤
+            ε * (stdGaussian (EuclideanSpace ℝ (Fin d))).real (R • unitBall d) ∧
+          ε * (stdGaussian (EuclideanSpace ℝ (Fin d))).real (R • unitBall d) ≤ ε) ∧
+        ∀ ψ : ℝ → ℝ, Measurable ψ → (∀ t, 0 ≤ t → 0 ≤ ψ t) → AntitoneOn ψ (Ici 0) →
+          ∀ R : ℝ, 0 < R →
+            (volume.withDensity fun x : EuclideanSpace ℝ (Fin d) =>
+                ENNReal.ofReal (ψ ‖x‖)).real (symmDiff (R • Q) (R • unitBall d)) ≤
+              ε * (volume.withDensity fun x : EuclideanSpace ℝ (Fin d) =>
+                ENNReal.ofReal (ψ ‖x‖)).real (R • unitBall d) :=
+  PolytopeApprox.gaussian_vertex_approximation
 
 end
 

@@ -17,8 +17,15 @@ project:
     limit E_d = lim N^(2/(d−1)) · (best error) exists and
     √(2/π) − o(1) ≤ √d E_d ≤ 2√(2/π) + o(1) as d → ∞. The Laguerre–Delone
     triangulation number ldel_m also exists, and
-    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). These are
-    Theorems 1, 2 and 4 of Gorodzha, Hoehner, and Kur, arXiv:2610.34651v2.
+    (1/(πe))√(2/π) − o(1) ≤ √d ldel_(d−1) ≤ (2/(πe))√(2/π) + o(1). The cube
+    behaves very differently: approximating [−1, 1]^d to a fixed relative error
+    needs exponentially many vertices in d, wherever they are placed, so the ball
+    is not the hardest convex body to approximate.
+    Finally, the origin-symmetric polytope of the upper bound approximates every
+    dilate of the ball to the same relative error in Gaussian measure, and more
+    generally in any measure with a radially symmetric, nonincreasing density.
+    These are Theorems 1–4 and Corollary 1 of Gorodzha, Hoehner, and Kur,
+    arXiv:2610.34651v2.
   authors:
     - Yegor Gorodzha
   responsible_maintainers:
@@ -43,7 +50,7 @@ sources:
       - Gil Kur
     id: https://arxiv.org/abs/2610.34651v2
     type: paper
-    location: "Theorems 1, 2 and 4"
+    location: "Theorems 1–4 and Corollary 1"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -62,35 +69,25 @@ sources:
     type: paper
     location: "Forum Math. 5 (1993), 281–297"
     relationship: background
-  - title: "Approximation of the ball by random polytopes"
+  - title: "An extremal property of the hypersphere"
     authors:
-      - Jörn S. Müller
+      - A. M. Macbeath
+    id: https://doi.org/10.1017/S0305004100026542
     type: paper
-    location: "J. Approx. Theory 63 (1990), 198–209"
+    location: "Proc. Cambridge Philos. Soc. 47 (1951), no. 1, 245–247"
     relationship: background
-  - title: "The Random Division of an Interval"
+  - title: "Gaussian Approximation of Convex Sets by Intersections of Halfspaces"
     authors:
-      - P. A. P. Moran
-    id: https://doi.org/10.2307/2983572
+      - Anindya De
+      - Shivam Nadimpalli
+      - Rocco A. Servedio
+    id: https://arxiv.org/abs/2311.08575
     type: paper
-    location: "Suppl. J. Roy. Statist. Soc. 9 (1947), no. 1, 92–98"
+    location: "FOCS 2024, 1911–1930"
     relationship: background
-  - title: "Distributional and L^q Norm Inequalities for Polynomials over Convex Bodies in R^n"
-    authors:
-      - Anthony Carbery
-      - James Wright
-    id: https://doi.org/10.4310/MRL.2001.v8.n3.a1
-    type: paper
-    location: "Math. Res. Lett. 8 (2001), no. 3, 233–248"
-    relationship: background
-  - title: "Bounds for the difference between median and mean of gamma and Poisson distributions"
-    authors:
-      - Jeesen Chen
-      - Herman Rubin
-    id: https://doi.org/10.1016/0167-7152(86)90044-1
-    type: paper
-    location: "Statist. Probab. Lett. 4 (1986), no. 6, 281–283"
-    relationship: background
+    note: >-
+      Asks whether a subexponential number of vertices suffices to approximate
+      Euclidean balls in Gaussian measure; Corollary 1 answers this.
 
 related_formalizations:
   - id: https://github.com/egor1729/lean-convex-geometry/commit/41f4061ab17ad483a4e0e6020b82dda72469afe0
@@ -103,7 +100,7 @@ related_formalizations:
     relationship: adapts
 
 status:
-  scope: Theorems 1, 2 and 4, checked with lake comparator.
+  scope: Theorems 1–4 and Corollary 1, checked with lake comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -121,12 +118,22 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.cube_obstruction
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: PolytopeApproxChallenge.ldelConst_asymptotics
       file: PolytopeApproxSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
     - declaration: PolytopeApproxChallenge.ballVertexCoeff_asymptotics
+      file: PolytopeApproxSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PolytopeApproxChallenge.gaussian_vertex_approximation
       file: PolytopeApproxSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -157,6 +164,14 @@ fidelity:
     N_ε(d) is an sInf over ℕ, and part 2
     of vertexBudget_bounds shows that the set is nonempty. The ldel error takes values in
     [0, ∞], with ∞ for an infeasible budget, and ldel_m is the real part of its limit.
+    cube_obstruction states Theorem 3 and its consequence (8), with convex bodies
+    taken as convex compact sets with nonempty interior.
+    gaussian_vertex_approximation states Corollary 1 for R • Q and R • B_d. Its
+    radial part allows any measure with
+    density ψ(‖x‖), where ψ : ℝ → ℝ is measurable, nonnegative and nonincreasing
+    on [0, ∞), not only probability measures; the density is real-valued, which
+    covers every radially nonincreasing probability density up to its value at
+    the origin.
 
 review:
   status: self-assessed
@@ -225,4 +240,28 @@ alignment:
     - source: "Theorem 23"
       lean: PolytopeApprox.ldelConst_ge_beta_mul_delConst
       module: PolytopeApprox.Local
+      status: proved
+    - source: "Theorem 3"
+      lean: PolytopeApprox.cube_obstruction
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Theorem 3, eq. (8)"
+      lean: PolytopeApprox.not_exists_macbeath_const
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Lemma 29"
+      lean: PolytopeApprox.Cube.card_excursion_le
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Lemma 30 (applied without the projection)"
+      lean: PolytopeApprox.Cube.unifBox_convexHull_le
+      module: PolytopeApprox.CubeObstruction
+      status: proved
+    - source: "Corollary 1"
+      lean: PolytopeApprox.gaussian_vertex_approximation
+      module: PolytopeApprox.GaussianApprox
+      status: proved
+    - source: "Lemma 28, rescaled"
+      lean: PolytopeApprox.radialMeasure_smul_symmDiff_le
+      module: PolytopeApprox.GaussianApprox
       status: proved

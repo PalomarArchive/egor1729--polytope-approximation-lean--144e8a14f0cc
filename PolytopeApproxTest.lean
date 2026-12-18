@@ -9,6 +9,7 @@ import PolytopeApprox
 import PolytopeApproxSolution
 
 open Filter MeasureTheory Topology
+open scoped Pointwise
 
 -- The relative error of the unit ball against itself vanishes.
 example (d : ℕ) : PolytopeApproxChallenge.ballErr d (PolytopeApproxChallenge.unitBall d) = 0 := by
@@ -58,3 +59,31 @@ example :
   obtain ⟨c, _, _, _, _, hc, _, _, _, _, _, d₀, hd₀, _, _, h3, _⟩ :=
     PolytopeApproxChallenge.vertexBudget_bounds
   exact ⟨c, hc, d₀, hd₀, fun d hd ε hε0 hε1 hlog => h3 ε hε0 hε1 d hd hlog⟩
+
+-- The cube is its own approximant: `Δ_{[-1,1]^d}([-1,1]^d) = 0`.
+example (d : ℕ) :
+    PolytopeApproxChallenge.relErr (PolytopeApproxChallenge.cube d)
+      (PolytopeApproxChallenge.cube d) = 0 := by
+  simp [PolytopeApproxChallenge.relErr]
+
+-- Theorem 3 at `ε = 1/2`: `N ≥ (1/4) exp(d / (64 (1 + 16 log 4)²))` once `d ≥ 16 log 4`.
+example (d N : ℕ) (hd : 16 * Real.log 4 ≤ (d : ℝ))
+    (P : Set (EuclideanSpace ℝ (Fin d))) (hP : P ∈ PolytopeApproxChallenge.vertexPolytopes d N)
+    (h : PolytopeApproxChallenge.relErr (PolytopeApproxChallenge.cube d) P ≤ 1 / 2) :
+    1 / 4 * Real.exp ((d : ℝ) / (64 * (1 + 16 * Real.log 4) ^ 2)) ≤ (N : ℝ) := by
+  have := PolytopeApproxChallenge.cube_obstruction.1 (1 / 2) (by norm_num) (by norm_num) d N
+    (by norm_num; exact hd) P hP h
+  norm_num at this
+  exact this
+
+-- Corollary 1: the Gaussian part, for the dilation `R = 1`.
+example :
+    ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ N : ℕ, ∃ Q ∈ PolytopeApproxChallenge.vertexPolytopes d N,
+        Real.log N ≤ C * Real.sqrt (d : ℝ) / ε ∧
+        (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))).real
+            (symmDiff ((1 : ℝ) • Q) ((1 : ℝ) • PolytopeApproxChallenge.unitBall d)) ≤ ε := by
+  obtain ⟨C, hC, d₀, -, h⟩ := PolytopeApproxChallenge.gaussian_vertex_approximation
+  refine ⟨C, hC, d₀, fun d hd ε hε0 hε1 => ?_⟩
+  obtain ⟨N, Q, hQ, -, hlog, hlog', hγ, -⟩ := h d hd ε hε0 hε1
+  exact ⟨N, Q, hQ, hlog.trans hlog', ((hγ 1 one_pos).1.trans (hγ 1 one_pos).2)⟩
